@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="X-UA-Compatible" content="IE=edge"><title>【AFM】AFM Studio 使用说明 | Alex's Website</title><meta name="description" content="【AFM】AFM Studio 使用说明 - Alex Huang"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/css/theme.css"><link rel="search" type="application/opensearchdescription+xml" href="/atom.xml" title="Alex's Website"><meta name="generator" content="Hexo 5.4.0"><link rel="alternate" href="/atom.xml" title="Alex's Website" type="application/atom+xml">
+</head><body><div class="wrap"><header><h1 class="branding"><a href="/" title="Alex's Website"><img class="logo-image" src="/favicon.ico" alt="logo"></a></h1><ul class="nav nav-list"><li class="nav-list-item"><a class="nav-list-link" href="/" target="_self">HOME</a></li><li class="nav-list-item"><a class="nav-list-link" href="/archives" target="_self">ARCHIVES</a></li><li class="nav-list-item"><a class="nav-list-link" href="/about" target="_self">ABOUT</a></li><li class="nav-list-item"><a class="nav-list-link" href="/AFM-Studio/" target="_self">AFM Studio</a></li><li class="nav-list-item"><a class="nav-list-link" href="https://github.com/Alexstyhuang" target="_blank">GITHUB</a></li></ul></header><main class="container"><div class="post"><article class="post-block"><h1 class="post-title">【AFM】AFM Studio 使用说明</h1><div class="post-info"><a></a>2026-12-21</div><div class="post-content"><p>同一张 AFM 高度图，为什么在仪器上能看清表面的起伏，导出来却黑乎乎的一片？遇到这种情况，可以先看一下色标的上下限。</p>
+<p>我把平时处理 AFM 数据用到的几个步骤放在了一个网页里，取名叫 <a href="https://alexstyhuang.github.io/AFM-Studio/" target="_blank" rel="noopener">AFM Studio</a>。从博客首页点 AFM Studio 就能打开，不需要安装软件。下面用网页自带的合成示例走一遍。</p>
+<h2 id="一、导入数据"><a href="#一、导入数据" class="headerlink" title="一、导入数据"></a>一、导入数据</h2>
+<p>① 打开网页，先看一下中间的二维形貌图。左侧样品列表里写着“合成示例”，这时可以直接试一下调色和裁剪。</p>
+<p>② 点击“导入 .ibw 文件”，或者把文件拖到左侧虚线框内。一次可以选多个文件，也可以点“选文件夹”。导入成功后，示例会被替换，点击样品名即可切换。</p>
+<p>目前支持带 Height 高度通道的 Asylum IBW v5 小端浮点图像。先核对图上方的通道名称和下方的扫描尺寸、像素数。文件由浏览器在本机读取，刷新网页后需要重新导入。</p>
+<h2 id="二、调整形貌图的色阶"><a href="#二、调整形貌图的色阶" class="headerlink" title="二、调整形貌图的色阶"></a>二、调整形貌图的色阶</h2>
+<h3 id="2.1 Range 和 Offset"><a href="#2.1 Range 和 Offset" class="headerlink" title="2.1 Range 和 Offset"></a>2.1 Range 和 Offset</h3>
+<p>以同一张图为例，先点“恢复全批自动”，再点“标准 ±190 pm”，分别把两次的结果保存下来。</p>
+<p><img style="max-width:100%;height:auto" src="https://alexstyhuang.github.io/2026/12/21/AFM-Studio/contrast.png" alt="同一合成样品全范围色阶与正负190 pm色阶的二维高度图对比"></p>
+<p>左图用的是整幅图的高度范围，少数较高的凸起占去了大部分色阶。右图把色阶缩小到 −190～190 pm，表面的细小起伏就容易看清了。两张图的 Ra 和 Rq 是一样的。</p>
+<p>Range 是色阶的总宽度，Offset 是中心值。比如 <strong>Range 填 380，Offset 填 0</strong>，点“应用”，上下限就是 ±190 pm。如果在下面一行用 nm 设置，则分别填 −0.19 和 0.19。</p>
+<h3 id="2.2 不同样品如何比较"><a href="#2.2 不同样品如何比较" class="headerlink" title="2.2 不同样品如何比较"></a>2.2 不同样品如何比较</h3>
+<p>把要比较的样品一起导入，在“统一色阶”中填好下限和上限，点“应用到全部”。建议同时核对扫描范围和配色。只想看某一张图的细节，可以在“逐样品图集”中单独修改，点“重新生成”。比较前点“跟随统一色阶”即可恢复。</p>
+<p>注意图上方显示的超出色阶的像素比例。如果大片区域呈纯白或纯黑，可以增大 Range。需要看高颗粒时可以切回全范围。超出色阶的点仍然参与计算。</p>
+<h2 id="三、粗糙度及颗粒分析"><a href="#三、粗糙度及颗粒分析" class="headerlink" title="三、粗糙度及颗粒分析"></a>三、粗糙度及颗粒分析</h2>
+<p>① 网页先拟合并扣除一阶平面。右侧的 Ra、Rq 分别是整幅图的平均绝对高度偏差和均方根高度偏差，对应面参数 Sa、Sq。Rmax 是最高点与最低点之差。比如 Rq 显示 0.0976 nm，换算过来就是 97.6 pm。</p>
+<p>② 想看局部粗糙度，点“二维形貌”下方的“框选裁剪”，在图上拖出一个矩形，松开后会对选区重新去倾斜并计算。点“恢复全图”可回到原来的范围。<strong>调色阶不改变粗糙度，裁剪会改变参与计算的区域。</strong></p>
+<p>③ 切换到“分割叠图”，看一下标记的位置。平坦表面上的孤立凸起可以选“孤立颗粒”，连续起伏的表面可以选“分水岭”。修改识别模式或颗粒阈值下限后，记得点“重新分析全部”。</p>
+<p>颗粒阈值下限默认为 3 nm，实际阈值还取决于背景噪声。颗粒数为 0，只能说明当前条件下没有检出。对于非晶薄膜，分水岭划出的区域也不能直接当作晶粒。</p>
+<h2 id="四、保存结果"><a href="#四、保存结果" class="headerlink" title="四、保存结果"></a>四、保存结果</h2>
+<p>① 只保存一张图，切换到需要的视图后点“下载 PNG”。下方的“汇总图”和“逐样品图集”也可以逐张导出。</p>
+<p>② 批量出图点“导出全部 PNG”，解压后即可看到各样品的二维图、三维图、分割图及汇总图。要比较粗糙度可以直接看 Ra、Rq 柱状图。</p>
+<p>③ 需要做表格时点“汇总 CSV”，需要图文报告时点“Word 报告”。要查看每个颗粒的面积和等效直径，点“打包下载 ZIP”，解压后找到对应样品目录下的 <code>particles.csv</code>。</p>
+<p><a href="https://alexstyhuang.github.io/AFM-Studio/" target="_blank" rel="noopener">打开 AFM Studio</a>　<a href="https://github.com/Alexstyhuang/AFM-Studio" target="_blank" rel="noopener">GitHub 源码</a></p></div></article></div></main><footer><div class="paginator"><a class="next" href="/2022/05/11/%E3%80%90python%E3%80%91%E8%87%AA%E5%8A%A8%E5%8F%91%E9%80%81%E5%BE%AE%E4%BF%A1%E6%B6%88%E6%81%AF%E6%88%96%E6%96%87%E4%BB%B6/">next</a></div><div class="copyright"><p>&copy; 2021 - 2026 <a target="_blank" rel="noopener" href="https://github.com/Alexstyhuang">Alex Huang</a>.<br>Powered by <a href="https://hexo.io/" target="_blank">Hexo</a> &amp; <a href="https://github.com/Dreyer/hexo-theme-artemis" target="_blank">Artemis</a>.</p></div></footer></div></body></html>

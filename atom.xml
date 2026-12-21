@@ -3,10 +3,10 @@
   <title>Alex&#39;s Website</title>
   
   
-  <link href="http://example.com/atom.xml" rel="self"/>
+  <link href="https://alexstyhuang.github.io/atom.xml" rel="self"/>
   
-  <link href="http://example.com/"/>
-  <updated>2022-05-11T12:17:28.930Z</updated>
+  <link href="https://alexstyhuang.github.io/"/>
+  <updated>2026-12-21T13:20:36.847Z</updated>
   <id>http://example.com/</id>
   
   <author>
@@ -16,9 +16,34 @@
   
   <generator uri="https://hexo.io/">Hexo</generator>
   
+  <entry><title>【AFM】AFM Studio 使用说明</title><link href="https://alexstyhuang.github.io/2026/12/21/AFM-Studio/"/><id>https://alexstyhuang.github.io/2026/12/21/AFM-Studio/</id><published>2026-12-21T13:20:36.847Z</published><updated>2026-12-21T13:20:36.847Z</updated><content type="html"><![CDATA[<p>同一张 AFM 高度图，为什么在仪器上能看清表面的起伏，导出来却黑乎乎的一片？遇到这种情况，可以先看一下色标的上下限。</p>
+<p>我把平时处理 AFM 数据用到的几个步骤放在了一个网页里，取名叫 <a href="https://alexstyhuang.github.io/AFM-Studio/" target="_blank" rel="noopener">AFM Studio</a>。从博客首页点 AFM Studio 就能打开，不需要安装软件。下面用网页自带的合成示例走一遍。</p>
+<h2 id="一、导入数据"><a href="#一、导入数据" class="headerlink" title="一、导入数据"></a>一、导入数据</h2>
+<p>① 打开网页，先看一下中间的二维形貌图。左侧样品列表里写着“合成示例”，这时可以直接试一下调色和裁剪。</p>
+<p>② 点击“导入 .ibw 文件”，或者把文件拖到左侧虚线框内。一次可以选多个文件，也可以点“选文件夹”。导入成功后，示例会被替换，点击样品名即可切换。</p>
+<p>目前支持带 Height 高度通道的 Asylum IBW v5 小端浮点图像。先核对图上方的通道名称和下方的扫描尺寸、像素数。文件由浏览器在本机读取，刷新网页后需要重新导入。</p>
+<h2 id="二、调整形貌图的色阶"><a href="#二、调整形貌图的色阶" class="headerlink" title="二、调整形貌图的色阶"></a>二、调整形貌图的色阶</h2>
+<h3 id="2.1 Range 和 Offset"><a href="#2.1 Range 和 Offset" class="headerlink" title="2.1 Range 和 Offset"></a>2.1 Range 和 Offset</h3>
+<p>以同一张图为例，先点“恢复全批自动”，再点“标准 ±190 pm”，分别把两次的结果保存下来。</p>
+<p><img style="max-width:100%;height:auto" src="https://alexstyhuang.github.io/2026/12/21/AFM-Studio/contrast.png" alt="同一合成样品全范围色阶与正负190 pm色阶的二维高度图对比"></p>
+<p>左图用的是整幅图的高度范围，少数较高的凸起占去了大部分色阶。右图把色阶缩小到 −190～190 pm，表面的细小起伏就容易看清了。两张图的 Ra 和 Rq 是一样的。</p>
+<p>Range 是色阶的总宽度，Offset 是中心值。比如 <strong>Range 填 380，Offset 填 0</strong>，点“应用”，上下限就是 ±190 pm。如果在下面一行用 nm 设置，则分别填 −0.19 和 0.19。</p>
+<h3 id="2.2 不同样品如何比较"><a href="#2.2 不同样品如何比较" class="headerlink" title="2.2 不同样品如何比较"></a>2.2 不同样品如何比较</h3>
+<p>把要比较的样品一起导入，在“统一色阶”中填好下限和上限，点“应用到全部”。建议同时核对扫描范围和配色。只想看某一张图的细节，可以在“逐样品图集”中单独修改，点“重新生成”。比较前点“跟随统一色阶”即可恢复。</p>
+<p>注意图上方显示的超出色阶的像素比例。如果大片区域呈纯白或纯黑，可以增大 Range。需要看高颗粒时可以切回全范围。超出色阶的点仍然参与计算。</p>
+<h2 id="三、粗糙度及颗粒分析"><a href="#三、粗糙度及颗粒分析" class="headerlink" title="三、粗糙度及颗粒分析"></a>三、粗糙度及颗粒分析</h2>
+<p>① 网页先拟合并扣除一阶平面。右侧的 Ra、Rq 分别是整幅图的平均绝对高度偏差和均方根高度偏差，对应面参数 Sa、Sq。Rmax 是最高点与最低点之差。比如 Rq 显示 0.0976 nm，换算过来就是 97.6 pm。</p>
+<p>② 想看局部粗糙度，点“二维形貌”下方的“框选裁剪”，在图上拖出一个矩形，松开后会对选区重新去倾斜并计算。点“恢复全图”可回到原来的范围。<strong>调色阶不改变粗糙度，裁剪会改变参与计算的区域。</strong></p>
+<p>③ 切换到“分割叠图”，看一下标记的位置。平坦表面上的孤立凸起可以选“孤立颗粒”，连续起伏的表面可以选“分水岭”。修改识别模式或颗粒阈值下限后，记得点“重新分析全部”。</p>
+<p>颗粒阈值下限默认为 3 nm，实际阈值还取决于背景噪声。颗粒数为 0，只能说明当前条件下没有检出。对于非晶薄膜，分水岭划出的区域也不能直接当作晶粒。</p>
+<h2 id="四、保存结果"><a href="#四、保存结果" class="headerlink" title="四、保存结果"></a>四、保存结果</h2>
+<p>① 只保存一张图，切换到需要的视图后点“下载 PNG”。下方的“汇总图”和“逐样品图集”也可以逐张导出。</p>
+<p>② 批量出图点“导出全部 PNG”，解压后即可看到各样品的二维图、三维图、分割图及汇总图。要比较粗糙度可以直接看 Ra、Rq 柱状图。</p>
+<p>③ 需要做表格时点“汇总 CSV”，需要图文报告时点“Word 报告”。要查看每个颗粒的面积和等效直径，点“打包下载 ZIP”，解压后找到对应样品目录下的 <code>particles.csv</code>。</p>
+<p><a href="https://alexstyhuang.github.io/AFM-Studio/" target="_blank" rel="noopener">打开 AFM Studio</a>　<a href="https://github.com/Alexstyhuang/AFM-Studio" target="_blank" rel="noopener">GitHub 源码</a></p>]]></content></entry>
   <entry>
     <title>【python】自动发送微信消息或文件</title>
-    <link href="http://example.com/2022/05/11/%E3%80%90python%E3%80%91%E8%87%AA%E5%8A%A8%E5%8F%91%E9%80%81%E5%BE%AE%E4%BF%A1%E6%B6%88%E6%81%AF%E6%88%96%E6%96%87%E4%BB%B6/"/>
+    <link href="https://alexstyhuang.github.io/2022/05/11/%E3%80%90python%E3%80%91%E8%87%AA%E5%8A%A8%E5%8F%91%E9%80%81%E5%BE%AE%E4%BF%A1%E6%B6%88%E6%81%AF%E6%88%96%E6%96%87%E4%BB%B6/"/>
     <id>http://example.com/2022/05/11/%E3%80%90python%E3%80%91%E8%87%AA%E5%8A%A8%E5%8F%91%E9%80%81%E5%BE%AE%E4%BF%A1%E6%B6%88%E6%81%AF%E6%88%96%E6%96%87%E4%BB%B6/</id>
     <published>2022-05-11T12:17:07.000Z</published>
     <updated>2022-05-11T12:17:28.930Z</updated>
@@ -35,20 +60,20 @@
     
     
     
-    <category term="学习" scheme="http://example.com/categories/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="学习" scheme="https://alexstyhuang.github.io/categories/%E5%AD%A6%E4%B9%A0/"/>
     
     
-    <category term="学习" scheme="http://example.com/tags/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="学习" scheme="https://alexstyhuang.github.io/tags/%E5%AD%A6%E4%B9%A0/"/>
     
-    <category term="总结" scheme="http://example.com/tags/%E6%80%BB%E7%BB%93/"/>
+    <category term="总结" scheme="https://alexstyhuang.github.io/tags/%E6%80%BB%E7%BB%93/"/>
     
-    <category term="Python" scheme="http://example.com/tags/Python/"/>
+    <category term="Python" scheme="https://alexstyhuang.github.io/tags/Python/"/>
     
   </entry>
   
   <entry>
     <title>【python】自动获取鼠标位置</title>
-    <link href="http://example.com/2022/05/11/%E3%80%90python%E3%80%91%E8%87%AA%E5%8A%A8%E8%8E%B7%E5%8F%96%E9%BC%A0%E6%A0%87%E4%BD%8D%E7%BD%AE/"/>
+    <link href="https://alexstyhuang.github.io/2022/05/11/%E3%80%90python%E3%80%91%E8%87%AA%E5%8A%A8%E8%8E%B7%E5%8F%96%E9%BC%A0%E6%A0%87%E4%BD%8D%E7%BD%AE/"/>
     <id>http://example.com/2022/05/11/%E3%80%90python%E3%80%91%E8%87%AA%E5%8A%A8%E8%8E%B7%E5%8F%96%E9%BC%A0%E6%A0%87%E4%BD%8D%E7%BD%AE/</id>
     <published>2022-05-11T12:16:25.000Z</published>
     <updated>2022-05-11T12:16:42.809Z</updated>
@@ -65,20 +90,20 @@
     
     
     
-    <category term="学习" scheme="http://example.com/categories/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="学习" scheme="https://alexstyhuang.github.io/categories/%E5%AD%A6%E4%B9%A0/"/>
     
     
-    <category term="学习" scheme="http://example.com/tags/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="学习" scheme="https://alexstyhuang.github.io/tags/%E5%AD%A6%E4%B9%A0/"/>
     
-    <category term="总结" scheme="http://example.com/tags/%E6%80%BB%E7%BB%93/"/>
+    <category term="总结" scheme="https://alexstyhuang.github.io/tags/%E6%80%BB%E7%BB%93/"/>
     
-    <category term="Python" scheme="http://example.com/tags/Python/"/>
+    <category term="Python" scheme="https://alexstyhuang.github.io/tags/Python/"/>
     
   </entry>
   
   <entry>
     <title>《基础知识系列》-位（bit）、字节（byte）、字（word）、KB、MB、GB、TB</title>
-    <link href="http://example.com/2022/05/11/%E3%80%8A%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E7%B3%BB%E5%88%97%E3%80%8B-%E4%BD%8D%EF%BC%88bit%EF%BC%89%E3%80%81%E5%AD%97%E8%8A%82%EF%BC%88byte%EF%BC%89%E3%80%81%E5%AD%97%EF%BC%88word%EF%BC%89%E3%80%81KB%E3%80%81MB%E3%80%81GB%E3%80%81TB/"/>
+    <link href="https://alexstyhuang.github.io/2022/05/11/%E3%80%8A%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E7%B3%BB%E5%88%97%E3%80%8B-%E4%BD%8D%EF%BC%88bit%EF%BC%89%E3%80%81%E5%AD%97%E8%8A%82%EF%BC%88byte%EF%BC%89%E3%80%81%E5%AD%97%EF%BC%88word%EF%BC%89%E3%80%81KB%E3%80%81MB%E3%80%81GB%E3%80%81TB/"/>
     <id>http://example.com/2022/05/11/%E3%80%8A%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E7%B3%BB%E5%88%97%E3%80%8B-%E4%BD%8D%EF%BC%88bit%EF%BC%89%E3%80%81%E5%AD%97%E8%8A%82%EF%BC%88byte%EF%BC%89%E3%80%81%E5%AD%97%EF%BC%88word%EF%BC%89%E3%80%81KB%E3%80%81MB%E3%80%81GB%E3%80%81TB/</id>
     <published>2022-05-11T12:15:34.000Z</published>
     <updated>2022-05-11T12:15:55.941Z</updated>
@@ -94,20 +119,20 @@
     
     
     
-    <category term="学习" scheme="http://example.com/categories/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="学习" scheme="https://alexstyhuang.github.io/categories/%E5%AD%A6%E4%B9%A0/"/>
     
     
-    <category term="学习" scheme="http://example.com/tags/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="学习" scheme="https://alexstyhuang.github.io/tags/%E5%AD%A6%E4%B9%A0/"/>
     
-    <category term="总结" scheme="http://example.com/tags/%E6%80%BB%E7%BB%93/"/>
+    <category term="总结" scheme="https://alexstyhuang.github.io/tags/%E6%80%BB%E7%BB%93/"/>
     
-    <category term="Python" scheme="http://example.com/tags/Python/"/>
+    <category term="Python" scheme="https://alexstyhuang.github.io/tags/Python/"/>
     
   </entry>
   
   <entry>
     <title>【python】python3安装worldcloud库</title>
-    <link href="http://example.com/2022/05/11/%E3%80%90python%E3%80%91python3%E5%AE%89%E8%A3%85worldcloud%E5%BA%93/"/>
+    <link href="https://alexstyhuang.github.io/2022/05/11/%E3%80%90python%E3%80%91python3%E5%AE%89%E8%A3%85worldcloud%E5%BA%93/"/>
     <id>http://example.com/2022/05/11/%E3%80%90python%E3%80%91python3%E5%AE%89%E8%A3%85worldcloud%E5%BA%93/</id>
     <published>2022-05-11T12:13:48.000Z</published>
     <updated>2022-05-11T12:14:25.305Z</updated>
@@ -123,20 +148,20 @@
     
     
     
-    <category term="学习" scheme="http://example.com/categories/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="学习" scheme="https://alexstyhuang.github.io/categories/%E5%AD%A6%E4%B9%A0/"/>
     
     
-    <category term="学习" scheme="http://example.com/tags/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="学习" scheme="https://alexstyhuang.github.io/tags/%E5%AD%A6%E4%B9%A0/"/>
     
-    <category term="总结" scheme="http://example.com/tags/%E6%80%BB%E7%BB%93/"/>
+    <category term="总结" scheme="https://alexstyhuang.github.io/tags/%E6%80%BB%E7%BB%93/"/>
     
-    <category term="Python" scheme="http://example.com/tags/Python/"/>
+    <category term="Python" scheme="https://alexstyhuang.github.io/tags/Python/"/>
     
   </entry>
   
   <entry>
     <title>工作第77天</title>
-    <link href="http://example.com/2021/09/16/%E5%B7%A5%E4%BD%9C%E7%AC%AC%E4%B8%80%E7%99%BE%E5%A4%A9/"/>
+    <link href="https://alexstyhuang.github.io/2021/09/16/%E5%B7%A5%E4%BD%9C%E7%AC%AC%E4%B8%80%E7%99%BE%E5%A4%A9/"/>
     <id>http://example.com/2021/09/16/%E5%B7%A5%E4%BD%9C%E7%AC%AC%E4%B8%80%E7%99%BE%E5%A4%A9/</id>
     <published>2021-09-16T07:21:45.000Z</published>
     <updated>2021-09-16T07:26:55.000Z</updated>
@@ -152,16 +177,16 @@
     
     
     
-    <category term="日常" scheme="http://example.com/categories/%E6%97%A5%E5%B8%B8/"/>
+    <category term="日常" scheme="https://alexstyhuang.github.io/categories/%E6%97%A5%E5%B8%B8/"/>
     
     
-    <category term="rubbish" scheme="http://example.com/tags/rubbish/"/>
+    <category term="rubbish" scheme="https://alexstyhuang.github.io/tags/rubbish/"/>
     
   </entry>
   
   <entry>
     <title>Windows下使用github搭建个人博客</title>
-    <link href="http://example.com/2021/04/15/Windows%E4%B8%8B%E4%BD%BF%E7%94%A8github%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2/"/>
+    <link href="https://alexstyhuang.github.io/2021/04/15/Windows%E4%B8%8B%E4%BD%BF%E7%94%A8github%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2/"/>
     <id>http://example.com/2021/04/15/Windows%E4%B8%8B%E4%BD%BF%E7%94%A8github%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2/</id>
     <published>2021-04-15T07:47:49.000Z</published>
     <updated>2021-04-15T08:08:33.000Z</updated>
@@ -176,18 +201,18 @@
     
     
     
-    <category term="学习" scheme="http://example.com/categories/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="学习" scheme="https://alexstyhuang.github.io/categories/%E5%AD%A6%E4%B9%A0/"/>
     
     
-    <category term="学习" scheme="http://example.com/tags/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="学习" scheme="https://alexstyhuang.github.io/tags/%E5%AD%A6%E4%B9%A0/"/>
     
-    <category term="总结" scheme="http://example.com/tags/%E6%80%BB%E7%BB%93/"/>
+    <category term="总结" scheme="https://alexstyhuang.github.io/tags/%E6%80%BB%E7%BB%93/"/>
     
   </entry>
   
   <entry>
     <title>学位论文的撰写</title>
-    <link href="http://example.com/2021/04/15/%E5%AD%A6%E4%BD%8D%E8%AE%BA%E6%96%87%E7%9A%84%E6%92%B0%E5%86%99/"/>
+    <link href="https://alexstyhuang.github.io/2021/04/15/%E5%AD%A6%E4%BD%8D%E8%AE%BA%E6%96%87%E7%9A%84%E6%92%B0%E5%86%99/"/>
     <id>http://example.com/2021/04/15/%E5%AD%A6%E4%BD%8D%E8%AE%BA%E6%96%87%E7%9A%84%E6%92%B0%E5%86%99/</id>
     <published>2021-04-15T06:15:06.000Z</published>
     <updated>2021-07-31T02:35:38.000Z</updated>
@@ -203,18 +228,18 @@
     
     
     
-    <category term="学习" scheme="http://example.com/categories/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="学习" scheme="https://alexstyhuang.github.io/categories/%E5%AD%A6%E4%B9%A0/"/>
     
     
-    <category term="学习" scheme="http://example.com/tags/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="学习" scheme="https://alexstyhuang.github.io/tags/%E5%AD%A6%E4%B9%A0/"/>
     
-    <category term="总结" scheme="http://example.com/tags/%E6%80%BB%E7%BB%93/"/>
+    <category term="总结" scheme="https://alexstyhuang.github.io/tags/%E6%80%BB%E7%BB%93/"/>
     
   </entry>
   
   <entry>
     <title>扫描隧道显微镜</title>
-    <link href="http://example.com/2021/01/20/%E6%89%AB%E6%8F%8F%E9%9A%A7%E9%81%93%E6%98%BE%E5%BE%AE%E9%95%9C/"/>
+    <link href="https://alexstyhuang.github.io/2021/01/20/%E6%89%AB%E6%8F%8F%E9%9A%A7%E9%81%93%E6%98%BE%E5%BE%AE%E9%95%9C/"/>
     <id>http://example.com/2021/01/20/%E6%89%AB%E6%8F%8F%E9%9A%A7%E9%81%93%E6%98%BE%E5%BE%AE%E9%95%9C/</id>
     <published>2021-01-20T02:18:30.000Z</published>
     <updated>2021-07-31T02:38:53.000Z</updated>
@@ -230,16 +255,16 @@
     
     
     
-    <category term="学习" scheme="http://example.com/categories/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="学习" scheme="https://alexstyhuang.github.io/categories/%E5%AD%A6%E4%B9%A0/"/>
     
     
-    <category term="学习 - 总结" scheme="http://example.com/tags/%E5%AD%A6%E4%B9%A0-%E6%80%BB%E7%BB%93/"/>
+    <category term="学习 - 总结" scheme="https://alexstyhuang.github.io/tags/%E5%AD%A6%E4%B9%A0-%E6%80%BB%E7%BB%93/"/>
     
   </entry>
   
   <entry>
     <title>Python学习总结01</title>
-    <link href="http://example.com/2020/04/26/Python%E5%AD%A6%E4%B9%A0%E6%80%BB%E7%BB%9301/"/>
+    <link href="https://alexstyhuang.github.io/2020/04/26/Python%E5%AD%A6%E4%B9%A0%E6%80%BB%E7%BB%9301/"/>
     <id>http://example.com/2020/04/26/Python%E5%AD%A6%E4%B9%A0%E6%80%BB%E7%BB%9301/</id>
     <published>2020-04-26T08:21:49.000Z</published>
     <updated>2021-04-15T06:24:08.000Z</updated>
@@ -256,20 +281,20 @@
     
     
     
-    <category term="学习" scheme="http://example.com/categories/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="学习" scheme="https://alexstyhuang.github.io/categories/%E5%AD%A6%E4%B9%A0/"/>
     
     
-    <category term="学习" scheme="http://example.com/tags/%E5%AD%A6%E4%B9%A0/"/>
+    <category term="学习" scheme="https://alexstyhuang.github.io/tags/%E5%AD%A6%E4%B9%A0/"/>
     
-    <category term="总结" scheme="http://example.com/tags/%E6%80%BB%E7%BB%93/"/>
+    <category term="总结" scheme="https://alexstyhuang.github.io/tags/%E6%80%BB%E7%BB%93/"/>
     
-    <category term="Python" scheme="http://example.com/tags/Python/"/>
+    <category term="Python" scheme="https://alexstyhuang.github.io/tags/Python/"/>
     
   </entry>
   
   <entry>
     <title>美丽的一周年礼物</title>
-    <link href="http://example.com/2020/03/14/%E6%88%91%E4%B8%8E%E7%BE%8E%E4%B8%BD%E7%9A%84%E4%B8%80%E5%A4%A9/"/>
+    <link href="https://alexstyhuang.github.io/2020/03/14/%E6%88%91%E4%B8%8E%E7%BE%8E%E4%B8%BD%E7%9A%84%E4%B8%80%E5%A4%A9/"/>
     <id>http://example.com/2020/03/14/%E6%88%91%E4%B8%8E%E7%BE%8E%E4%B8%BD%E7%9A%84%E4%B8%80%E5%A4%A9/</id>
     <published>2020-03-14T07:18:30.000Z</published>
     <updated>2021-04-15T06:23:52.000Z</updated>
@@ -285,16 +310,16 @@
     
     
     
-    <category term="与美丽的生活" scheme="http://example.com/categories/%E4%B8%8E%E7%BE%8E%E4%B8%BD%E7%9A%84%E7%94%9F%E6%B4%BB/"/>
+    <category term="与美丽的生活" scheme="https://alexstyhuang.github.io/categories/%E4%B8%8E%E7%BE%8E%E4%B8%BD%E7%9A%84%E7%94%9F%E6%B4%BB/"/>
     
     
-    <category term="Emily&amp;Alex" scheme="http://example.com/tags/Emily-Alex/"/>
+    <category term="Emily&amp;Alex" scheme="https://alexstyhuang.github.io/tags/Emily-Alex/"/>
     
   </entry>
   
   <entry>
     <title>手机摄影01</title>
-    <link href="http://example.com/2019/11/27/hello-world/"/>
+    <link href="https://alexstyhuang.github.io/2019/11/27/hello-world/"/>
     <id>http://example.com/2019/11/27/hello-world/</id>
     <published>2019-11-27T00:58:54.000Z</published>
     <updated>2021-04-15T06:24:04.000Z</updated>
@@ -314,16 +339,16 @@
     
     
     
-    <category term="手机摄影" scheme="http://example.com/categories/%E6%89%8B%E6%9C%BA%E6%91%84%E5%BD%B1/"/>
+    <category term="手机摄影" scheme="https://alexstyhuang.github.io/categories/%E6%89%8B%E6%9C%BA%E6%91%84%E5%BD%B1/"/>
     
     
-    <category term="rubbish" scheme="http://example.com/tags/rubbish/"/>
+    <category term="rubbish" scheme="https://alexstyhuang.github.io/tags/rubbish/"/>
     
   </entry>
   
   <entry>
     <title>Welcome to my blog!</title>
-    <link href="http://example.com/2019/11/26/Welcome-to-my-blog/"/>
+    <link href="https://alexstyhuang.github.io/2019/11/26/Welcome-to-my-blog/"/>
     <id>http://example.com/2019/11/26/Welcome-to-my-blog/</id>
     <published>2019-11-26T00:58:54.000Z</published>
     <updated>2021-04-15T06:24:47.000Z</updated>
@@ -341,10 +366,10 @@
     
     
     
-    <category term="日常" scheme="http://example.com/categories/%E6%97%A5%E5%B8%B8/"/>
+    <category term="日常" scheme="https://alexstyhuang.github.io/categories/%E6%97%A5%E5%B8%B8/"/>
     
     
-    <category term="rubbish" scheme="http://example.com/tags/rubbish/"/>
+    <category term="rubbish" scheme="https://alexstyhuang.github.io/tags/rubbish/"/>
     
   </entry>
   

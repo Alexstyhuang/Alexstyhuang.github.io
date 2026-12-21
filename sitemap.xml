@@ -1,113 +1,114 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
+  <url><loc>https://alexstyhuang.github.io/2026/12/21/AFM-Studio/</loc><lastmod>2026-12-21</lastmod></url>
   <url>
-    <loc>http://example.com/2022/05/11/%E3%80%90python%E3%80%91%E8%87%AA%E5%8A%A8%E5%8F%91%E9%80%81%E5%BE%AE%E4%BF%A1%E6%B6%88%E6%81%AF%E6%88%96%E6%96%87%E4%BB%B6/</loc>
+    <loc>https://alexstyhuang.github.io/2022/05/11/%E3%80%90python%E3%80%91%E8%87%AA%E5%8A%A8%E5%8F%91%E9%80%81%E5%BE%AE%E4%BF%A1%E6%B6%88%E6%81%AF%E6%88%96%E6%96%87%E4%BB%B6/</loc>
     
     <lastmod>2022-05-11</lastmod>
     
   </url>
   
   <url>
-    <loc>http://example.com/2022/05/11/%E3%80%90python%E3%80%91%E8%87%AA%E5%8A%A8%E8%8E%B7%E5%8F%96%E9%BC%A0%E6%A0%87%E4%BD%8D%E7%BD%AE/</loc>
+    <loc>https://alexstyhuang.github.io/2022/05/11/%E3%80%90python%E3%80%91%E8%87%AA%E5%8A%A8%E8%8E%B7%E5%8F%96%E9%BC%A0%E6%A0%87%E4%BD%8D%E7%BD%AE/</loc>
     
     <lastmod>2022-05-11</lastmod>
     
   </url>
   
   <url>
-    <loc>http://example.com/2022/05/11/%E3%80%8A%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E7%B3%BB%E5%88%97%E3%80%8B-%E4%BD%8D%EF%BC%88bit%EF%BC%89%E3%80%81%E5%AD%97%E8%8A%82%EF%BC%88byte%EF%BC%89%E3%80%81%E5%AD%97%EF%BC%88word%EF%BC%89%E3%80%81KB%E3%80%81MB%E3%80%81GB%E3%80%81TB/</loc>
+    <loc>https://alexstyhuang.github.io/2022/05/11/%E3%80%8A%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E7%B3%BB%E5%88%97%E3%80%8B-%E4%BD%8D%EF%BC%88bit%EF%BC%89%E3%80%81%E5%AD%97%E8%8A%82%EF%BC%88byte%EF%BC%89%E3%80%81%E5%AD%97%EF%BC%88word%EF%BC%89%E3%80%81KB%E3%80%81MB%E3%80%81GB%E3%80%81TB/</loc>
     
     <lastmod>2022-05-11</lastmod>
     
   </url>
   
   <url>
-    <loc>http://example.com/2022/05/11/%E3%80%90python%E3%80%91python3%E5%AE%89%E8%A3%85worldcloud%E5%BA%93/</loc>
+    <loc>https://alexstyhuang.github.io/2022/05/11/%E3%80%90python%E3%80%91python3%E5%AE%89%E8%A3%85worldcloud%E5%BA%93/</loc>
     
     <lastmod>2022-05-11</lastmod>
     
   </url>
   
   <url>
-    <loc>http://example.com/2021/09/16/%E5%B7%A5%E4%BD%9C%E7%AC%AC%E4%B8%80%E7%99%BE%E5%A4%A9/</loc>
+    <loc>https://alexstyhuang.github.io/2021/09/16/%E5%B7%A5%E4%BD%9C%E7%AC%AC%E4%B8%80%E7%99%BE%E5%A4%A9/</loc>
     
     <lastmod>2021-09-16</lastmod>
     
   </url>
   
   <url>
-    <loc>http://example.com/2021/01/20/%E6%89%AB%E6%8F%8F%E9%9A%A7%E9%81%93%E6%98%BE%E5%BE%AE%E9%95%9C/</loc>
+    <loc>https://alexstyhuang.github.io/2021/01/20/%E6%89%AB%E6%8F%8F%E9%9A%A7%E9%81%93%E6%98%BE%E5%BE%AE%E9%95%9C/</loc>
     
     <lastmod>2021-07-31</lastmod>
     
   </url>
   
   <url>
-    <loc>http://example.com/2021/04/15/%E5%AD%A6%E4%BD%8D%E8%AE%BA%E6%96%87%E7%9A%84%E6%92%B0%E5%86%99/</loc>
+    <loc>https://alexstyhuang.github.io/2021/04/15/%E5%AD%A6%E4%BD%8D%E8%AE%BA%E6%96%87%E7%9A%84%E6%92%B0%E5%86%99/</loc>
     
     <lastmod>2021-07-31</lastmod>
     
   </url>
   
   <url>
-    <loc>http://example.com/2021/04/15/Windows%E4%B8%8B%E4%BD%BF%E7%94%A8github%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2/</loc>
+    <loc>https://alexstyhuang.github.io/2021/04/15/Windows%E4%B8%8B%E4%BD%BF%E7%94%A8github%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2/</loc>
     
     <lastmod>2021-04-15</lastmod>
     
   </url>
   
   <url>
-    <loc>http://example.com/2019/11/26/Welcome-to-my-blog/</loc>
+    <loc>https://alexstyhuang.github.io/2019/11/26/Welcome-to-my-blog/</loc>
     
     <lastmod>2021-04-15</lastmod>
     
   </url>
   
   <url>
-    <loc>http://example.com/2020/04/26/Python%E5%AD%A6%E4%B9%A0%E6%80%BB%E7%BB%9301/</loc>
+    <loc>https://alexstyhuang.github.io/2020/04/26/Python%E5%AD%A6%E4%B9%A0%E6%80%BB%E7%BB%9301/</loc>
     
     <lastmod>2021-04-15</lastmod>
     
   </url>
   
   <url>
-    <loc>http://example.com/2019/11/27/hello-world/</loc>
+    <loc>https://alexstyhuang.github.io/2019/11/27/hello-world/</loc>
     
     <lastmod>2021-04-15</lastmod>
     
   </url>
   
   <url>
-    <loc>http://example.com/2020/03/14/%E6%88%91%E4%B8%8E%E7%BE%8E%E4%B8%BD%E7%9A%84%E4%B8%80%E5%A4%A9/</loc>
+    <loc>https://alexstyhuang.github.io/2020/03/14/%E6%88%91%E4%B8%8E%E7%BE%8E%E4%B8%BD%E7%9A%84%E4%B8%80%E5%A4%A9/</loc>
     
     <lastmod>2021-04-15</lastmod>
     
   </url>
   
   <url>
-    <loc>http://example.com/about/index.html</loc>
+    <loc>https://alexstyhuang.github.io/about/index.html</loc>
     
     <lastmod>2021-04-15</lastmod>
     
   </url>
   
   <url>
-    <loc>http://example.com/link/index.html</loc>
+    <loc>https://alexstyhuang.github.io/link/index.html</loc>
     
     <lastmod>2019-11-27</lastmod>
     
   </url>
   
   <url>
-    <loc>http://example.com/tags/index.html</loc>
+    <loc>https://alexstyhuang.github.io/tags/index.html</loc>
     
     <lastmod>2019-11-26</lastmod>
     
   </url>
   
   <url>
-    <loc>http://example.com/categories/index.html</loc>
+    <loc>https://alexstyhuang.github.io/categories/index.html</loc>
     
     <lastmod>2019-11-26</lastmod>
     
@@ -115,7 +116,7 @@
   
 
   <url>
-    <loc>http://example.com/</loc>
+    <loc>https://alexstyhuang.github.io/</loc>
     <lastmod>2022-05-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
@@ -123,42 +124,42 @@
 
   
   <url>
-    <loc>http://example.com/tags/%E5%AD%A6%E4%B9%A0/</loc>
+    <loc>https://alexstyhuang.github.io/tags/%E5%AD%A6%E4%B9%A0/</loc>
     <lastmod>2022-05-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>http://example.com/tags/%E6%80%BB%E7%BB%93/</loc>
+    <loc>https://alexstyhuang.github.io/tags/%E6%80%BB%E7%BB%93/</loc>
     <lastmod>2022-05-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>http://example.com/tags/Python/</loc>
+    <loc>https://alexstyhuang.github.io/tags/Python/</loc>
     <lastmod>2022-05-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>http://example.com/tags/rubbish/</loc>
+    <loc>https://alexstyhuang.github.io/tags/rubbish/</loc>
     <lastmod>2022-05-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>http://example.com/tags/%E5%AD%A6%E4%B9%A0-%E6%80%BB%E7%BB%93/</loc>
+    <loc>https://alexstyhuang.github.io/tags/%E5%AD%A6%E4%B9%A0-%E6%80%BB%E7%BB%93/</loc>
     <lastmod>2022-05-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>http://example.com/tags/Emily-Alex/</loc>
+    <loc>https://alexstyhuang.github.io/tags/Emily-Alex/</loc>
     <lastmod>2022-05-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -167,28 +168,28 @@
 
   
   <url>
-    <loc>http://example.com/categories/%E5%AD%A6%E4%B9%A0/</loc>
+    <loc>https://alexstyhuang.github.io/categories/%E5%AD%A6%E4%B9%A0/</loc>
     <lastmod>2022-05-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>http://example.com/categories/%E6%97%A5%E5%B8%B8/</loc>
+    <loc>https://alexstyhuang.github.io/categories/%E6%97%A5%E5%B8%B8/</loc>
     <lastmod>2022-05-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>http://example.com/categories/%E4%B8%8E%E7%BE%8E%E4%B8%BD%E7%9A%84%E7%94%9F%E6%B4%BB/</loc>
+    <loc>https://alexstyhuang.github.io/categories/%E4%B8%8E%E7%BE%8E%E4%B8%BD%E7%9A%84%E7%94%9F%E6%B4%BB/</loc>
     <lastmod>2022-05-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>http://example.com/categories/%E6%89%8B%E6%9C%BA%E6%91%84%E5%BD%B1/</loc>
+    <loc>https://alexstyhuang.github.io/categories/%E6%89%8B%E6%9C%BA%E6%91%84%E5%BD%B1/</loc>
     <lastmod>2022-05-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
