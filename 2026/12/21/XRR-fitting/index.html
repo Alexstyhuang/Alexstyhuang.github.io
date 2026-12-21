@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="X-UA-Compatible" content="IE=edge"><title>【XRR】XRR fitting 使用说明 | Alex's Website</title><meta name="description" content="【XRR】XRR fitting 使用说明 - Alex Huang"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/css/theme.css"><link rel="search" type="application/opensearchdescription+xml" href="/atom.xml" title="Alex's Website"><meta name="generator" content="Hexo 5.4.0"><link rel="alternate" href="/atom.xml" title="Alex's Website" type="application/atom+xml">
+<link rel="stylesheet" href="/tools-nav.css"><script defer src="/tools-nav.js"></script></head><body><div class="wrap"><header><h1 class="branding"><a href="/" title="Alex's Website"><img class="logo-image" src="/favicon.ico" alt="logo"></a></h1><ul class="nav nav-list"><li class="nav-list-item"><a class="nav-list-link" href="/" target="_self">HOME</a></li><li class="nav-list-item"><a class="nav-list-link" href="/archives" target="_self">ARCHIVES</a></li><li class="nav-list-item"><a class="nav-list-link" href="/about" target="_self">ABOUT</a></li><li class="nav-list-item tools-nav"><button type="button" aria-expanded="false" aria-controls="tool-links">工具 ▾</button><div id="tool-links" hidden><a href="/AFM-Studio/">AFM Studio</a><a href="/XRR-fitting/">XRR fitting</a></div></li><li class="nav-list-item"><a class="nav-list-link" href="https://github.com/Alexstyhuang" target="_blank">GITHUB</a></li></ul></header><main class="container"><div class="post"><article class="post-block"><h1 class="post-title">【XRR】XRR fitting 使用说明</h1><div class="post-info"><a></a>2026-12-21</div><div class="post-content"><p>在 Si 衬底上先长一层 SiO₂，再镀一层 Au，做 XRR 拟合时，第一层应该填 SiO₂ 还是 Au？</p>
+<p>答案是 <strong>Au</strong>。做样品时习惯从衬底往上说，填模型时要从 X 射线先遇到的表面往下填。下面用这个例子讲一下膜层怎么设置，再用网页自带的单层样品跑一遍拟合。</p>
+<h2 id="一、导入数据"><a href="#一、导入数据" class="headerlink" title="一、导入数据"></a>一、导入数据</h2>
+<p>从博客首页的“工具”菜单进入 <a href="https://alexstyhuang.github.io/XRR-fitting/" target="_blank" rel="noopener">XRR fitting</a>。第一次打开需要联网加载计算组件，看到“已生成模型预览”就可以操作了。没有测试文件也可以直接用合成示例。</p>
+<p>① 点击“导入 XRDML 或两列文本”，也可以把文件直接拖到网页中。一个 XRDML 文件中如果有多段可读取的 2θ 扫描，程序会选点数最多的一段。导入后先核对扫描点数、波长和角度范围。</p>
+<p>② 使用 .xy、.txt、.csv 或 .dat 文件时，第一列填 <strong>2θ（单位为度）</strong>，第二列填强度（counts）。若横坐标导出的是 θ，要先乘以 2。波长的单位为 Å，文本没有仪器信息时需要手动核对。</p>
+<p>③ FFT 给出的是根据条纹估算的厚度初值。遇到多层膜时，先按实际工艺填入各层厚度，再看预览曲线。</p>
+<h2 id="二、设置膜层结构"><a href="#二、设置膜层结构" class="headerlink" title="二、设置膜层结构"></a>二、设置膜层结构</h2>
+<h3 id="2.1 以 Si / SiO₂ / Au 为例"><a href="#2.1 以 Si / SiO₂ / Au 为例" class="headerlink" title="2.1 以 Si / SiO₂ / Au 为例"></a>2.1 以 Si / SiO₂ / Au 为例</h3>
+<p>假设在 Si 上有 100 nm 的 SiO₂，最表面镀了 20 nm 的 Au。点击一次“＋ 添加层”，按下面的顺序填写。</p>
+<p>① 膜层 1 选 Au，厚度填 20 nm。<br>② 膜层 2 选 SiO₂，厚度填 100 nm。<br>③ 衬底选 Si，衬底不用另加一层，也不用填硅片厚度。</p>
+<p><img style="max-width:100%;height:auto" src="https://alexstyhuang.github.io/2026/12/21/XRR-fitting/stack.png" alt="从表面向下依次为 20 nm Au、100 nm SiO₂ 和 Si 衬底"></p>
+<p>换材料或修改厚度时，截面示意图会同步更新。图中各层的高度不按比例绘制，厚度看标注。确认层序后，点“预览模型”更新曲线。</p>
+<h3 id="2.2 粗糙度填在哪里"><a href="#2.2 粗糙度填在哪里" class="headerlink" title="2.2 粗糙度填在哪里"></a>2.2 粗糙度填在哪里</h3>
+<p>每一层的 σ 对应该层的上界面。上例中，<strong>sig1</strong> 是 Au 表面的粗糙度，<strong>sig2</strong> 是 Au 与 SiO₂ 界面的粗糙度，<strong>sig_sub</strong> 是 SiO₂ 与 Si 界面的粗糙度。三者单位均为 nm。</p>
+<p>勾选表示允许程序调整该参数，取消勾选则固定。比如已有独立测量的 Au 厚度，可以先固定厚度，等其余参数稳定后再放开做比较。</p>
+<p>如果有依据认为同一层靠近底部的密度发生变化，可以勾选“底部渐变”。例如该层密度为 2.20 g/cm³，底部比例填 0.90，底部密度就是 1.98 g/cm³。渐变厚度包含在该层总厚度内。</p>
+<h2 id="三、开始拟合及查看结果"><a href="#三、开始拟合及查看结果" class="headerlink" title="三、开始拟合及查看结果"></a>三、开始拟合及查看结果</h2>
+<p>① 点击“合成示例”切回 SiO₂ / Si 单层样品。示例预设膜厚为 80 nm，和上面的双层结构是两个例子。保留默认参数，点“开始拟合”。本次得到膜厚约 80.013 nm，约化 χ² 约为 0.738。这里用合成数据演示操作。</p>
+<p><img style="max-width:100%;height:auto" src="https://alexstyhuang.github.io/2026/12/21/XRR-fitting/curves.png" alt="80 nm SiO₂ 合成示例的反射曲线、标准化残差和 SLD 深度剖面"></p>
+<p>② 从上往下看三张图。第一张图里蓝点是输入数据，橙线是模型。可以先看高角区的峰谷是否对齐。第二张是标准化残差，浅色带为 ±2σ。如果残差连续出现周期性起伏，可以回头检查厚度初值和层序。第三张是散射长度密度（SLD）随深度的变化，用来核对模型中的界面位置。</p>
+<p>③ 看“拟合结果”表。第 1 层厚度为 t1，密度为 rho1，底部密度比为 g1，渐变区厚度为 d1。第 2 层对应 t2、rho2、g2、d2。未启用渐变时不显示 g 和 d。</p>
+<p>④ 仪器项中，S 控制整体强度，tf 表示全照射角，fpow 为足印指数，bg 是本底，smear 和 offset 分别为角度展宽和零点偏移。勾选漫散射幅度 tailA 时，指数 tailn 也会参与拟合。</p>
+<p><strong>遇到“触及边界”时，先检查初值、拟合区间和结构。</strong>可以换一组初值再拟合，比较厚度和密度是否稳定。表中的标准误差是当前模型附近的估计，不能只凭一个较小的 χ² 判断结构是否唯一。</p>
+<h2 id="四、导出结果及批量拟合"><a href="#四、导出结果及批量拟合" class="headerlink" title="四、导出结果及批量拟合"></a>四、导出结果及批量拟合</h2>
+<p>① “导出 PNG”保存三张曲线组成的图。“曲线 CSV”包含 2θ、输入强度、模型强度和标准化残差。“参数 CSV”包含中文名称、参数代码、数值、标准误差及拟合状态。</p>
+<p>② 同一结构有多个样品时，先拟合一个样品，确认结果后点“保存配方”。下次先导入新数据，再载入网页导出的 JSON 配方，核对区间后开始拟合。</p>
+<p>③ 点击“批量拟合”可以多选文件，导出的 CSV 按文件名列出各项参数。建议先看 notes 列中是否有报错或边界提示，再汇总数据。刷新网页前记得保存结果。</p>
+<p><a href="https://alexstyhuang.github.io/XRR-fitting/" target="_blank" rel="noopener">打开 XRR fitting</a>　<a href="https://alexstyhuang.github.io/2026/12/21/AFM-Studio/">AFM Studio 使用说明</a></p></div></article></div></main><footer><div class="paginator"><a class="next" href="/2026/12/21/AFM-Studio/">next</a></div><div class="copyright"><p>&copy; 2021 - 2026 <a target="_blank" rel="noopener" href="https://github.com/Alexstyhuang">Alex Huang</a>.<br>Powered by <a href="https://hexo.io/" target="_blank">Hexo</a> &amp; <a href="https://github.com/Dreyer/hexo-theme-artemis" target="_blank">Artemis</a>.</p></div></footer></div></body></html>

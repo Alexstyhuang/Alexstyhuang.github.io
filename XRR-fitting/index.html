@@ -3,8 +3,21 @@
 *{box-sizing:border-box}body{margin:0;color:#182e42;background:#f2f5f8;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{background:#152c40;color:white;padding:15px 4%}header b{font-size:22px}header a{color:#ebfffc;text-decoration:none;border:1px solid #77949e;padding:5px 10px;border-radius:6px}header small{color:#a6e3d5}.space{flex:1}main{width:94%;max-width:1550px;margin:20px auto}button,select,input{font:inherit;font-size:14px;background:white;border:1px solid #cdd8e1;color:inherit;border-radius:6px;padding:7px 9px;min-width:0}button,summary,select{cursor:pointer}button:hover{border-color:#007b72;color:#00665c}.primary,.primary:hover{background:#007b72;color:white}button:disabled{opacity:.55;cursor:wait}
 section,article{background:white;border:1px solid #dce4eb;border-radius:12px;padding:17px;margin-bottom:14px;min-width:0}h1{font-size:23px;margin:0}h2,summary{font-size:16px;font-weight:600;margin:0 0 10px}small,.note{color:#587085;font-size:14px}#layout{display:grid;grid-template-columns:minmax(385px,32%) minmax(0,1fr);gap:16px}aside,div{min-width:0}#status{background:#e1f3f0;padding:10px 14px;color:#105c58;border-radius:7px;margin:12px 0;overflow-wrap:anywhere}#status.error{color:#952d13;background:#fee9de}#name{overflow-wrap:anywhere}fieldset{border:0;padding:0;margin:0;min-width:0}fieldset:disabled{opacity:.75}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}.fields label{display:block;font-size:14px}label input[type=number]{width:100%;margin-top:3px}input[type=checkbox]{accent-color:#007b72;vertical-align:middle;margin:0 5px 2px 0}.layer{padding:12px 0;border-top:1px solid #e1e9ec}.layer select{flex:1}.layer .row{margin-bottom:6px}canvas{width:100%;display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 inherit}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}td,th{padding:6px;border-bottom:1px solid #e4eaee}td:first-child,th:first-child{text-align:left}#warnings{white-space:pre-wrap;color:#934515}.legend{font-size:14px;color:#176c89}.fit{color:#ca592a}#actions{position:sticky;top:0;background:#f2f5f8;padding:6px 0 12px;z-index:2}#actions button{flex:1}#summary{font-size:17px;font-weight:600}#drop{padding:15px;border:1px dashed #80afa9;background:#f5fcfa;border-radius:8px;text-align:center;width:100%;color:#086d65}nav{margin:12px 0}#tools{overflow:auto}
 @media(max-width:900px){#layout{display:block}header small{display:none}section,article{padding:12px}#actions{position:static}}
-#plot{cursor:zoom-in}#plot:fullscreen{object-fit:contain;background:white}</style>
-<header><b>XRR fitting</b><small>薄膜 X 射线反射率拟合</small><span class="space"></span><a href="/AFM-Studio/">AFM Studio</a><a href="/">返回个人主站</a></header>
+#plot{cursor:zoom-in}#plot:fullscreen{object-fit:contain;background:white}
+#schematic{margin:0;padding:14px 10px;text-align:center;background:#f5f8fb;border:1px solid #e0e9f0;border-radius:9px;align-self:start}
+#schematic figcaption{font-size:14px;font-weight:600}#schematic small{font-size:12px}
+#stack{margin:29px auto 10px;max-width:280px;padding-right:15px}
+.slice{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px;background:var(--tone);border-top:1px solid #ffffffab;padding:5px 1px;line-height:1.4}
+.slice b{font-size:17px}.slice span{font-size:13px}.slice.graded{background:linear-gradient(var(--tone) 54%,color-mix(in srgb,var(--tone),white 33%))}
+.slice:after,.slice:first-child:before{content:"";position:absolute;background:var(--tone)}
+.slice:after{width:15px;right:-15px;height:100%;top:0;transform-origin:left;transform:skewY(-36deg);filter:brightness(.77)}
+.slice:first-child:before{width:100%;height:11px;top:-12px;left:0;transform-origin:bottom;transform:skewX(-54deg);filter:brightness(1.12)}
+#table td:first-child{min-width:195px}#table td:not(:first-child),#table th{white-space:nowrap}
+@media(min-width:1200px){#layout{grid-template-columns:minmax(505px,38%) minmax(0,1fr)}}
+@media(min-width:1200px),(min-width:570px) and (max-width:900px){.structure{display:grid;grid-template-columns:minmax(0,1fr) 174px;gap:12px}#layers{grid-area:1/1}#schematic{grid-area:1/2;position:sticky;top:66px}}
+@media(max-width:569px){header a{font-size:13px;padding:5px}header{gap:6px}header b{width:100%}}
+</style>
+<header><b>XRR fitting</b><small>薄膜 X 射线反射率拟合</small><span class="space"></span><a href="/2026/12/21/XRR-fitting/" target="_blank" rel="noopener">使用说明</a><a href="/AFM-Studio/">AFM Studio</a><a href="/">返回个人主站</a></header>
 <main><div class="row"><h1 id="name">反射率分析</h1><span class="space"></span><button id="stop">停止计算</button></div>
 <div id="status" role="status">正在初始化浏览器计算环境，首次加载约 36 MB…</div>
 <fieldset id="panel" disabled><div id="layout"><aside>
@@ -12,7 +25,7 @@ section,article{background:white;border:1px solid #dce4eb;border-radius:12px;pad
 <section><button id="drop">＋ 导入 XRDML 或两列文本</button><input type="file" hidden id="file" accept=".xrdml,.txt,.xy,.dat,.csv"><p class="note">支持拖入文件。文本前两列为 2θ (°) 和强度 (counts)。数据仅在浏览器内处理。</p>
 <div class="row"><button id="demo">合成示例</button><button id="batch">批量拟合</button><input hidden multiple type="file" id="multi" accept=".xrdml,.txt,.xy,.dat,.csv"></div>
 <p id="info" class="note"></p><div id="scan" class="fields"></div><details><summary>设备信息</summary><pre id="meta"></pre></details></section>
-<section><div class="row"><h2>膜层结构</h2><span class="space"></span><button id="add">＋ 添加层</button></div><p class="note">从表面到衬底，最多 3 层。勾选框表示允许拟合对应参数。</p><div id="layers"></div></section>
+<section><div class="row"><h2>膜层结构</h2><span class="space"></span><button id="add">＋ 添加层</button></div><p class="note">从表面到衬底，最多 3 层。勾选框表示允许拟合对应参数。</p><div class="structure"><figure id="schematic"><figcaption>膜层截面 · 表面在上</figcaption><div id="stack" aria-live="polite"></div><small>示意图 · 厚度不按比例</small></figure><div id="layers"></div></div></section>
 <section><details open><summary>仪器与本底</summary><div class="fields" id="inst"></div><p><label><input type="checkbox" id="tail">高残差时自动尝试漫散射</label></p><label><input type="checkbox" id="global">全局搜索（差分进化，耗时较长）</label></details></section>
 <section><div class="row"><button id="save">保存配方</button><button id="load">载入配方</button><input type="file" id="recipe" hidden accept=".json"></div><p class="note">配方为网页版 JSON。批量模式沿用当前结构、自由参数及区间，按文件更新波长和可调强度、本底初值。</p></section>
 </aside><div>
@@ -20,4 +33,4 @@ section,article{background:white;border:1px solid #dce4eb;border-radius:12px;pad
 <p class="legend">● 数据　<span class="fit">━ 模型</span>　<span id="source"></span></p><canvas title="点击全屏查看" id="plot" width="1440" height="1300"></canvas><div id="warnings"></div></article>
 <article id="tools"><div class="row"><h2>拟合结果</h2><span class="space"></span><button id="params">参数 CSV</button><button id="metadata">设备信息 TXT</button></div><table id="table"></table><p class="note">标准误差由局部协方差估算。请结合残差、参数边界和相关性判断结果。预览不代表已收敛。</p></article>
 <article><details><summary>模型与使用说明</summary>导入数据后先核对波长和拟合区间，再按实际结构选择材料。FFT 仅估算厚度初值，层表中 σ 为上界面粗糙度。渐变区的底部密度为该层密度乘以底部比例。采用 Parratt 递推、Névot–Croce 界面修正和对数强度加权残差。材料吸收参数基于 Cu Kα，其他波长需另行核验。浅色带表示标准化残差 ±2。<p>计算使用 Pyodide、NumPy 和 SciPy，首次加载需联网。刷新会清空数据，请先导出结果。</p><p><a href="https://github.com/pyodide/pyodide/tree/0.27.7">Pyodide 0.27.7 源码</a> · <a href="runtime/LICENSE.txt">MPL 2.0</a> · <a href="https://github.com/numpy/numpy/blob/v2.0.2/LICENSE.txt">NumPy</a> · <a href="https://github.com/scipy/scipy/blob/v1.14.1/LICENSE.txt">SciPy</a></p></details></article>
-</div></div></fieldset></main><script src="ui.js"></script></html>
+</div></div></fieldset></main><script src="structure.js"></script><script src="ui.js?v=2"></script></html>

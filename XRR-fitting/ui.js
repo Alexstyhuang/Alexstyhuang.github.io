@@ -23,13 +23,13 @@ function num(x){return Number.isFinite(x)?+x.toPrecision(7):'—'}
 function field(box,label,obj,k,flags,flag,min=0,max=1e12){
  let l=el('label'),v=el('input')
  if(flags){let c=el('input');c.type='checkbox';c.checked=flags[flag];c.onchange=()=>flags[flag]=c.checked;c.setAttribute('aria-label','拟合'+label);l.append(c)}
- l.append(label);v.type='number';v.step='any';v.min=min;v.max=max;v.required=true;v.value=num(obj[k]);v.oninput=()=>obj[k]=v.valueAsNumber;l.append(v);box.append(l)
+ l.append(label);v.type='number';v.step='any';v.min=min;v.max=max;v.required=true;v.value=num(obj[k]);v.oninput=()=>{obj[k]=v.valueAsNumber;if(k==="t")drawStack()};l.append(v);box.append(l)
 }
 function drawFields(){
  const scan=$('scan');scan.replaceChildren()
  field(scan,'起始 2θ (°)',cfg.window,0,null,null,-180,180);field(scan,'截止 2θ (°)',cfg.window,1,null,null,-180,180)
  field(scan,'波长 (Å)',cfg,'lam',null,null,.001,99);field(scan,'系统误差比例',cfg,'sys',null,null,0,1)
- $('layers').replaceChildren()
+ drawStack();$('layers').replaceChildren()
  ;[...cfg.layers,cfg.sub].forEach((l,i)=>{
  const sub=l===cfg.sub,d=el('div'),row=el('div'),select=el('select'),fields=el('div')
  row.className='row';d.className='layer';fields.className='fields'
@@ -39,7 +39,7 @@ function drawFields(){
  if(!sub&&cfg.layers.length>1){let rm=el('button','移除');rm.onclick=()=>{cfg.layers.splice(i,1);drawFields();dirty()};row.append(rm)}
  if(!sub)field(fields,'厚度 (nm)',l,'t',l,'free_t',.2,2000)
  field(fields,'密度 (g/cm³)',l,'rho',sub?null:l,'free_rho',.001,100)
- field(fields,'σ (nm)',l,'sigma',sub?cfg:l,sub?'freeSub':'free_sigma',.02,5)
+ field(fields,'粗糙度 σ (nm)',l,'sigma',sub?cfg:l,sub?'freeSub':'free_sigma',.02,5)
  if(l.name==='自定义'){field(fields,'摩尔质量',l,'mass',null,null,.01);field(fields,'电子数',l,'nelec',null,null,.01)}
  if(!sub){let b=el('input'),lab=el('label');b.type='checkbox';b.checked=l.grad;b.onchange=()=>{l.grad=b.checked;drawFields()};lab.append(b,'底部渐变');fields.append(lab)
  if(l.grad){field(fields,'底部比例',l,'gfac',l,'free_grad',.4,1.05);field(fields,'渐变厚度 (nm)',l,'gdep',l,'free_gdep',.15,1700)}}
@@ -84,9 +84,9 @@ function render(r){
  $('info').textContent=r.info+' · FFT 初值 '+num(r.est)+' nm'
  $('meta').textContent=r.meta;$('summary').textContent=r.params?'约化 χ² = '+num(r.chi)+'　'+r.cfg.layers.map(l=>num(l.t)+' nm').join(' / '):'模型预览'
  $('source').textContent=r.x.length+' 个有效点'
- $('warnings').textContent=(r.warnings||[]).join('\n')
+ $('warnings').textContent=(r.warnings||[]).join('\n').replace(/\b(?:rho[1-3]|sig[1-3]|sig_sub|[tdg][1-3]|tf|fpow|bg|smear|offset|tailA|tailn|S)\b/g,key=>parameterLabel(key,r.cfg)+' ['+key+']')
  $('params').disabled=!r.params
- let rows=[['参数','结果','标准误差','状态'],...(r.params||[]).map(([key,v,e,free,hit])=>[key,num(v),free?num(e):'—',free?hit?'触及边界':'拟合':'固定'])]
+ let rows=[['参数','结果','标准误差','状态'],...(r.params||[]).map(([key,v,e,free,hit])=>[parameterLabel(key,r.cfg)+' · '+key,num(v),free?num(e):'—',free?hit?'触及边界':'拟合':'固定'])]
  $('table').replaceChildren(...rows.map((row,i)=>{let tr=el('tr');for(let t of row)tr.append(el(i?'td':'th',t));return tr}))
  status(r.params?'计算完成，参数已回填。请检查残差和诊断信息。':'已生成模型预览。请核对初值和结构后开始拟合。')
 }
@@ -108,15 +108,15 @@ $('recipe').onchange=e=>{let f=e.target.files[0];e.target.value='';if(f)lock(asy
 })}
 $('png').onclick=()=>$('plot').toBlob(b=>save($('name').textContent+'-XRR.png',b))
 $('csv').onclick=()=>csv($('name').textContent+'-XRR',[['2theta_deg','counts','model','standardized_residual'],...last.x.map((x,i)=>[x,last.y[i],last.model[i],last.resid[i]])])
-$('params').onclick=()=>csv('XRR-parameters',[['name','value','stderr','free','bound'],...last.params,['chi2_red',last.chi]])
+$('params').onclick=()=>csv('XRR-parameters',[['中文参数','name','value','stderr','free','bound'],...last.params.map(p=>[parameterLabel(p[0],last.cfg),...p]),['约化 χ²','chi2_red',last.chi,'','','']])
 $('metadata').onclick=()=>save($('name').textContent+'_meta.txt',last.info+'\n'+last.meta)
 $('batch').onclick=()=>{if(valid())$('multi').click()}
 $('multi').onchange=e=>{let files=[...e.target.files];e.target.value='';if(files.length)lock(async()=>{
- let rows=[['file','chi2_red','parameter','value','stderr','free','bound','notes']]
+ let rows=[['file','chi2_red','中文参数','parameter','value','stderr','free','bound','notes']]
  for(let [i,f] of files.entries()){
  prefix=(i+1)+' / '+files.length+'　'+f.name+'　';status(prefix)
- try{let r=await task({file:f,cfg,batch:true,fit:true,global:$('global').checked});for(let p of r.params)rows.push([f.name,r.chi,...p,r.warnings.join(' ')])}
- catch(e){rows.push([f.name,'','','','','','',e.message])}}
+ try{let r=await task({file:f,cfg,batch:true,fit:true,global:$('global').checked});for(let p of r.params)rows.push([f.name,r.chi,parameterLabel(p[0],r.cfg),...p,r.warnings.join(' ')])}
+ catch(e){rows.push([f.name,'','','','','','','',e.message])}}
  csv('XRR-batch',rows);status('批量处理结束，请在 CSV 的 notes 列查看诊断或错误。')
 })}
 openFile(null)
