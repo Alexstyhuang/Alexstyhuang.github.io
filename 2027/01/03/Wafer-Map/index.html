@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="X-UA-Compatible" content="IE=edge"><title>【晶圆】Wafer Map 使用说明 | Alex's Website</title><meta name="description" content="【晶圆】Wafer Map 使用说明 - Alex Huang"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/css/theme.css"><link rel="search" type="application/opensearchdescription+xml" href="/atom.xml" title="Alex's Website"><meta name="generator" content="Hexo 5.4.0"><link rel="alternate" href="/atom.xml" title="Alex's Website" type="application/atom+xml">
+<link rel="stylesheet" href="/tools-nav.css"><script defer src="/tools-nav.js"></script></head><body><div class="wrap"><header><h1 class="branding"><a href="/" title="Alex's Website"><img class="logo-image" src="/favicon.ico" alt="logo"></a></h1><ul class="nav nav-list"><li class="nav-list-item"><a class="nav-list-link" href="/" target="_self">HOME</a></li><li class="nav-list-item"><a class="nav-list-link" href="/archives" target="_self">ARCHIVES</a></li><li class="nav-list-item"><a class="nav-list-link" href="/about" target="_self">ABOUT</a></li><li class="nav-list-item tools-nav"><button type="button" aria-expanded="false" aria-controls="tool-links">工具 ▾</button><div id="tool-links" hidden><a href="/AFM-Studio/">AFM Studio</a><a href="/XRR-fitting/">XRR fitting</a><a href="/Wafer-Map/">Wafer Map</a></div></li><li class="nav-list-item"><a class="nav-list-link" href="https://github.com/Alexstyhuang" target="_blank">GITHUB</a></li></ul></header><main class="container"><div class="post"><article class="post-block"><h1 class="post-title">【晶圆】Wafer Map 使用说明</h1><div class="post-info"><a></a>2027-01-03</div><div class="post-content"><p>同一片晶圆，为什么图下方的标准差均匀性是 ±2.7%，半极差比却是 5.53%？</p>
+<p>这两个数都来自下面这张模拟膜厚图。一个用到了全部测点，另一个只看最厚和最薄的两个点。先从首页“工具”菜单打开 <a href="https://alexstyhuang.github.io/Wafer-Map/" target="_blank" rel="noopener">Wafer Map</a>，点“查看模拟示例”，就可以跟着操作。</p>
+<h2 id="一、先看一张晶圆图"><a href="#一、先看一张晶圆图" class="headerlink" title="一、先看一张晶圆图"></a>一、先看一张晶圆图</h2>
+<p>示例是一片直径 200 mm 的晶圆，共 49 个测点。点一下圆心，可以看到坐标和该点的膜厚。取消勾选“标注测量值”，数字就会隐藏，方便看整片的变化趋势。</p>
+<p><a href="https://alexstyhuang.github.io/2027/01/03/Wafer-Map/demo.png" target="_blank" rel="noopener"><img style="max-width:100%;height:auto" src="https://alexstyhuang.github.io/2027/01/03/Wafer-Map/demo.png" alt="Wafer Map 模拟示例，左侧为绘图设置，右侧为 49 点膜厚图和统计结果"></a></p>
+<p>再点“方阻 RsC”，测点位置保持不变，左侧色标的单位变为 Ω/sq。每张图的色标都随数据范围调整，比较两片样品时，即使颜色相同，也要看对应的数值。</p>
+<h2 id="二、导入自己的数据"><a href="#二、导入自己的数据" class="headerlink" title="二、导入自己的数据"></a>二、导入自己的数据</h2>
+<h3 id="2.1 四探针（4PP）"><a href="#2.1 四探针（4PP）" class="headerlink" title="2.1 四探针（4PP）"></a>2.1 四探针（4PP）</h3>
+<p>点“导入 CSV / Excel”，选中仪器导出的 CSV，也可以直接把文件拖到页面中。一次导入一片晶圆，保留列名和原始测量顺序。网页在浏览器里读取文件，绘图时不会上传测量数据。</p>
+<p>① <strong>Sample ID</strong> 中括号里的前两个数分别是 X 和 Y，例如 <code>Unknown-(31.33, 0.0, 12.7)</code> 表示圆心右侧 31.33 mm 处的测点。第三个数不参与平面定位。</p>
+<p>② <strong>d (A)</strong> 和 <strong>d (Å)</strong> 按埃显示，<strong>d (nm)</strong> 按纳米显示。只有 d 时，要手动选择原文件的单位。这里不会自动换算，比较前记得 1 nm = 10 Å。</p>
+<p>③ <strong>RsC (Ω/sq)</strong> 对应方块电阻，和体电阻率 ρ（Ω·cm）是两个物理量。没有有效的 RsC 数据时，方阻按钮会变灰。</p>
+<h3 id="2.2 椭偏仪"><a href="#2.2 椭偏仪" class="headerlink" title="2.2 椭偏仪"></a>2.2 椭偏仪</h3>
+<p>可以直接导入 .xlsx、.xls 或 .xlsm 文件，网页读取第一张符合格式且有有效数据的工作表。也可以在 Excel 中连同标题和列名一起复制，切回绘图页按 Ctrl+V，或点“读取剪贴板”。如果浏览器没有授权，在出现的文本框里粘贴，再点“导入粘贴内容”。</p>
+<p>下面是五个模拟测点。复制整个文本框，粘贴到绘图页，就能核对坐标、单位和统计结果。</p>
+<pre style="overflow-x:auto;white-space:pre;tab-size:10;user-select:all">Total Thickness in nm vs. Position
+X (cm)	Y (cm)	Z
+0	0	102
+9	0	100
+0	9	99
+-9	0	98
+0	-9	101</pre>
+<p>标题中的 nm 是 Z 列的膜厚单位。X、Y 的单位是 cm，网页会换算成 mm。点最右边的测点，应读到 (90, 0) mm，膜厚 100 nm。五点的平均值为 100 nm，极差为 4 nm。只复制列名和数据、漏掉标题时，请手动指定膜厚单位。</p>
+<h2 id="三、确认尺寸、测点和颜色"><a href="#三、确认尺寸、测点和颜色" class="headerlink" title="三、确认尺寸、测点和颜色"></a>三、确认尺寸、测点和颜色</h2>
+<p><strong>样品直径。</strong> 上例最远的点距圆心 90 mm，至少要有 180 mm 的直径才能容纳这些点，所以自动选中 200 mm。若实际测的是一片 300 mm 晶圆的中心区域，请手动选 12 英寸。预设中没有的尺寸可用“自定义直径”输入毫米数。</p>
+<p><strong>测点位置。</strong> 四探针数据默认自动识别。若提示“按顺序重建”，请对照仪器图检查每圈最右侧的起点和逆时针测量顺序。文件重新排序过，或测点本来就不等间隔时，选“原始坐标 · X / Y”。椭偏图直接使用表格坐标。</p>
+<p><strong>椭偏颜色插值。</strong> 默认的二维薄板样条按 X、Y 生成平滑曲面。测点沿同心圆分布时，可以切换到极坐标插值；想查看附近测点的影响，可以试试反距离加权。看图下方的算法名称确认实际采用的方法。</p>
+<p>彩色区域是根据测点估计的。特别是最外圈测点到晶圆边缘之间，颜色来自外推。判断边缘是否真的变厚，先看附近的实测数字。切换插值方式不会改变测量值和统计结果。</p>
+<h2 id="四、读懂统计结果并导出"><a href="#四、读懂统计结果并导出" class="headerlink" title="四、读懂统计结果并导出"></a>四、读懂统计结果并导出</h2>
+<p>回到开头的模拟示例，选择“膜厚 d”。最小值为 759.2 Å，最大值为 848.0 Å，平均值为 790.39 Å。两端相减，极差是 88.8 Å。</p>
+<p>① <strong>标准差均匀性</strong>（Uniformity_StdDev）= ± 样本标准差 ÷ 平均值 × 100%。标准差按 n−1 计算。示例中 21.3 ÷ 790.39 × 100% ≈ 2.7%，所以显示为 ±2.7%。</p>
+<p>② <strong>半极差比</strong> =（最大值 − 最小值）÷（最大值 + 最小值）× 100%。代入上面的数值，88.8 ÷ 1607.2 × 100% ≈ 5.53%。单个异常点就可能明显改变这个结果。和仪器报告对比时，先核对采用的是哪一个公式。</p>
+<p>导出前检查有效点数、直径和单位，点右上角“导出 PNG”。图片保留当前标注状态，附带直径、最小值、最大值、平均值、样本标准差、极差和标准差均匀性。半极差比可在网页下方查看。</p>
+<p><a href="https://alexstyhuang.github.io/Wafer-Map/" target="_blank" rel="noopener">打开 Wafer Map</a>　<a href="https://alexstyhuang.github.io/2026/12/21/AFM-Studio/">AFM Studio 使用说明</a>　<a href="https://alexstyhuang.github.io/2026/12/21/XRR-fitting/">XRR fitting 使用说明</a></p></div></article></div></main><footer><div class="paginator"><a class="next" href="/2026/12/21/XRR-fitting/">next</a></div><div class="copyright"><p>&copy; 2021 - 2027 <a target="_blank" rel="noopener" href="https://github.com/Alexstyhuang">Alex Huang</a>.<br>Powered by <a href="https://hexo.io/" target="_blank">Hexo</a> &amp; <a href="https://github.com/Dreyer/hexo-theme-artemis" target="_blank">Artemis</a>.</p></div></footer></div></body></html>
